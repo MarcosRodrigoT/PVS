@@ -1,407 +1,426 @@
 {
-  "highjump": {
-    "video": "highjump_video2",
-    "athlete": "przybylko",
-    "attempts": 6,
-    "spearman": 0.8439763119781655,
-    "results": {
-      "SportCLIP|arcface|SEQ|orig": [
-        3,
-        1,
-        3
-      ],
-      "SportCLIP|arcface|SEQ|upd": [
-        2,
-        1,
-        4
-      ],
-      "SportCLIP|arcface|INS|orig": [
-        3,
-        1,
-        3
-      ],
-      "SportCLIP|arcface|INS|upd": [
-        3,
-        1,
-        3
-      ],
-      "SportCLIP|transface|SEQ|orig": [
-        5,
-        1,
-        1
-      ],
-      "SportCLIP|transface|SEQ|upd": [
-        5,
-        1,
-        1
-      ],
-      "SportCLIP|transface|INS|orig": [
-        5,
-        1,
-        1
-      ],
-      "SportCLIP|transface|INS|upd": [
-        4,
-        1,
-        2
-      ],
-      "QD-DETR|arcface|SEQ|orig": [
-        3,
-        1,
-        3
-      ],
-      "QD-DETR|arcface|SEQ|upd": [
-        2,
-        1,
-        4
-      ],
-      "QD-DETR|arcface|INS|orig": [
-        3,
-        1,
-        3
-      ],
-      "QD-DETR|arcface|INS|upd": [
-        3,
-        1,
-        3
-      ],
-      "QD-DETR|transface|SEQ|orig": [
-        5,
-        1,
-        1
-      ],
-      "QD-DETR|transface|SEQ|upd": [
-        5,
-        1,
-        1
-      ],
-      "QD-DETR|transface|INS|orig": [
-        4,
-        1,
-        2
-      ],
-      "QD-DETR|transface|INS|upd": [
-        4,
-        1,
-        2
-      ]
-    }
-  },
-  "javelin": {
-    "video": "javelin_video4",
-    "athlete": "lyu",
-    "attempts": 8,
-    "spearman": 0.8856913415758182,
-    "results": {
-      "SportCLIP|arcface|SEQ|orig": [
-        0,
-        0,
-        8
-      ],
-      "SportCLIP|arcface|SEQ|upd": [
-        0,
-        0,
-        8
-      ],
-      "SportCLIP|arcface|INS|orig": [
-        0,
-        0,
-        8
-      ],
-      "SportCLIP|arcface|INS|upd": [
-        0,
-        0,
-        8
-      ],
-      "SportCLIP|transface|SEQ|orig": [
-        8,
-        1,
-        0
-      ],
-      "SportCLIP|transface|SEQ|upd": [
-        8,
-        0,
-        0
-      ],
-      "SportCLIP|transface|INS|orig": [
-        8,
-        2,
-        0
-      ],
-      "SportCLIP|transface|INS|upd": [
-        8,
-        2,
-        0
-      ],
-      "QD-DETR|arcface|SEQ|orig": [
-        0,
-        0,
-        8
-      ],
-      "QD-DETR|arcface|SEQ|upd": [
-        0,
-        0,
-        8
-      ],
-      "QD-DETR|arcface|INS|orig": [
-        0,
-        0,
-        8
-      ],
-      "QD-DETR|arcface|INS|upd": [
-        0,
-        0,
-        8
-      ],
-      "QD-DETR|transface|SEQ|orig": [
-        8,
-        2,
-        0
-      ],
-      "QD-DETR|transface|SEQ|upd": [
-        8,
-        0,
-        0
-      ],
-      "QD-DETR|transface|INS|orig": [
-        7,
-        0,
-        1
-      ],
-      "QD-DETR|transface|INS|upd": [
-        8,
-        1,
-        0
-      ]
-    }
-  },
-  "longjump": {
-    "video": "longjump_video1",
-    "athlete": "shi",
-    "attempts": 4,
-    "spearman": 0.8886426375707066,
-    "results": {
-      "SportCLIP|arcface|SEQ|orig": [
-        0,
-        0,
-        4
-      ],
-      "SportCLIP|arcface|SEQ|upd": [
-        0,
-        0,
-        4
-      ],
-      "SportCLIP|arcface|INS|orig": [
-        0,
-        0,
-        4
-      ],
-      "SportCLIP|arcface|INS|upd": [
-        0,
-        0,
-        4
-      ],
-      "SportCLIP|transface|SEQ|orig": [
-        3,
-        0,
-        1
-      ],
-      "SportCLIP|transface|SEQ|upd": [
-        3,
-        0,
-        1
-      ],
-      "SportCLIP|transface|INS|orig": [
-        2,
-        0,
-        2
-      ],
-      "SportCLIP|transface|INS|upd": [
-        3,
-        0,
-        1
-      ],
-      "QD-DETR|arcface|SEQ|orig": [
-        0,
-        0,
-        4
-      ],
-      "QD-DETR|arcface|SEQ|upd": [
-        0,
-        0,
-        4
-      ],
-      "QD-DETR|arcface|INS|orig": [
-        0,
-        0,
-        4
-      ],
-      "QD-DETR|arcface|INS|upd": [
-        0,
-        0,
-        4
-      ],
-      "QD-DETR|transface|SEQ|orig": [
-        4,
-        0,
-        0
-      ],
-      "QD-DETR|transface|SEQ|upd": [
-        4,
-        0,
-        0
-      ],
-      "QD-DETR|transface|INS|orig": [
-        2,
-        0,
-        2
-      ],
-      "QD-DETR|transface|INS|upd": [
-        3,
-        0,
-        1
-      ]
-    }
-  },
-  "polevault": {
-    "video": "polevault_video2",
-    "athlete": "xue",
-    "attempts": 4,
-    "spearman": 0.8712299605618531,
-    "results": {
-      "SportCLIP|arcface|SEQ|orig": [
-        0,
-        0,
-        4
-      ],
-      "SportCLIP|arcface|SEQ|upd": [
-        4,
-        7,
-        0
-      ],
-      "SportCLIP|arcface|INS|orig": [
-        3,
-        2,
-        1
-      ],
-      "SportCLIP|arcface|INS|upd": [
-        4,
-        3,
-        0
-      ],
-      "SportCLIP|transface|SEQ|orig": [
-        4,
-        2,
-        0
-      ],
-      "SportCLIP|transface|SEQ|upd": [
-        4,
-        2,
-        0
-      ],
-      "SportCLIP|transface|INS|orig": [
-        3,
-        2,
-        1
-      ],
-      "SportCLIP|transface|INS|upd": [
-        4,
-        2,
-        0
-      ],
-      "QD-DETR|arcface|SEQ|orig": [
-        0,
-        0,
-        4
-      ],
-      "QD-DETR|arcface|SEQ|upd": [
-        4,
-        5,
-        0
-      ],
-      "QD-DETR|arcface|INS|orig": [
-        3,
-        2,
-        1
-      ],
-      "QD-DETR|arcface|INS|upd": [
-        4,
-        3,
-        0
-      ],
-      "QD-DETR|transface|SEQ|orig": [
-        4,
-        2,
-        0
-      ],
-      "QD-DETR|transface|SEQ|upd": [
-        4,
-        1,
-        0
-      ],
-      "QD-DETR|transface|INS|orig": [
-        3,
-        0,
-        1
-      ],
-      "QD-DETR|transface|INS|upd": [
-        4,
-        2,
-        0
-      ]
-    }
-  },
-  "detail": {
-    "event": "javelin",
-    "frames": [
-      {
-        "attempt_start": 220.56,
-        "frame_time": 216.48,
-        "transface": "lyu",
-        "arcface": "hussong"
-      },
-      {
-        "attempt_start": 233.8,
-        "frame_time": 229.16,
-        "transface": "lyu",
-        "arcface": "lyu"
-      },
-      {
-        "attempt_start": 327.92,
-        "frame_time": 326.92,
-        "transface": "lyu",
-        "arcface": "hussong"
-      },
-      {
-        "attempt_start": 339.88,
-        "frame_time": 338.04,
-        "transface": "lyu",
-        "arcface": "hussong"
-      },
-      {
-        "attempt_start": 524.76,
-        "frame_time": 523.88,
-        "transface": "lyu",
-        "arcface": "hussong"
-      },
-      {
-        "attempt_start": 542.6,
-        "frame_time": 534.88,
-        "transface": "lyu",
-        "arcface": "hussong"
-      },
-      {
-        "attempt_start": 863.8,
-        "frame_time": 861.68,
-        "transface": "lyu",
-        "arcface": "hussong"
-      },
-      {
-        "attempt_start": 879.88,
-        "frame_time": 872.6,
-        "transface": "lyu",
-        "arcface": "lyu"
+  "timelines": {
+    "highjump_video4": {
+      "athlete": "doroshchuk",
+      "attempts": 5,
+      "results": {
+        "SportCLIP|arcface|SEQ|orig": [
+          5,
+          5,
+          0
+        ],
+        "SportCLIP|arcface|SEQ|upd": [
+          5,
+          2,
+          0
+        ],
+        "SportCLIP|arcface|INS|orig": [
+          3,
+          1,
+          2
+        ],
+        "SportCLIP|arcface|INS|upd": [
+          3,
+          0,
+          2
+        ],
+        "SportCLIP|transface|SEQ|orig": [
+          5,
+          0,
+          0
+        ],
+        "SportCLIP|transface|SEQ|upd": [
+          5,
+          0,
+          0
+        ],
+        "SportCLIP|transface|INS|orig": [
+          4,
+          1,
+          1
+        ],
+        "SportCLIP|transface|INS|upd": [
+          5,
+          1,
+          0
+        ],
+        "QD-DETR|arcface|SEQ|orig": [
+          5,
+          10,
+          0
+        ],
+        "QD-DETR|arcface|SEQ|upd": [
+          5,
+          4,
+          0
+        ],
+        "QD-DETR|arcface|INS|orig": [
+          4,
+          1,
+          1
+        ],
+        "QD-DETR|arcface|INS|upd": [
+          3,
+          1,
+          2
+        ],
+        "QD-DETR|transface|SEQ|orig": [
+          5,
+          0,
+          0
+        ],
+        "QD-DETR|transface|SEQ|upd": [
+          5,
+          0,
+          0
+        ],
+        "QD-DETR|transface|INS|orig": [
+          4,
+          1,
+          1
+        ],
+        "QD-DETR|transface|INS|upd": [
+          4,
+          1,
+          1
+        ]
       }
-    ]
-  }
+    },
+    "javelin_video2": {
+      "athlete": "frydrych",
+      "attempts": 4,
+      "results": {
+        "SportCLIP|arcface|SEQ|orig": [
+          3,
+          1,
+          1
+        ],
+        "SportCLIP|arcface|SEQ|upd": [
+          3,
+          0,
+          1
+        ],
+        "SportCLIP|arcface|INS|orig": [
+          3,
+          0,
+          1
+        ],
+        "SportCLIP|arcface|INS|upd": [
+          3,
+          1,
+          1
+        ],
+        "SportCLIP|transface|SEQ|orig": [
+          3,
+          0,
+          1
+        ],
+        "SportCLIP|transface|SEQ|upd": [
+          4,
+          2,
+          0
+        ],
+        "SportCLIP|transface|INS|orig": [
+          3,
+          0,
+          1
+        ],
+        "SportCLIP|transface|INS|upd": [
+          3,
+          0,
+          1
+        ],
+        "QD-DETR|arcface|SEQ|orig": [
+          3,
+          8,
+          1
+        ],
+        "QD-DETR|arcface|SEQ|upd": [
+          3,
+          5,
+          1
+        ],
+        "QD-DETR|arcface|INS|orig": [
+          2,
+          0,
+          2
+        ],
+        "QD-DETR|arcface|INS|upd": [
+          3,
+          1,
+          1
+        ],
+        "QD-DETR|transface|SEQ|orig": [
+          3,
+          0,
+          1
+        ],
+        "QD-DETR|transface|SEQ|upd": [
+          4,
+          0,
+          0
+        ],
+        "QD-DETR|transface|INS|orig": [
+          3,
+          0,
+          1
+        ],
+        "QD-DETR|transface|INS|upd": [
+          3,
+          0,
+          1
+        ]
+      }
+    },
+    "longjump_video2": {
+      "athlete": "balde",
+      "attempts": 8,
+      "results": {
+        "SportCLIP|arcface|SEQ|orig": [
+          5,
+          2,
+          3
+        ],
+        "SportCLIP|arcface|SEQ|upd": [
+          7,
+          4,
+          1
+        ],
+        "SportCLIP|arcface|INS|orig": [
+          3,
+          1,
+          5
+        ],
+        "SportCLIP|arcface|INS|upd": [
+          5,
+          1,
+          3
+        ],
+        "SportCLIP|transface|SEQ|orig": [
+          7,
+          2,
+          1
+        ],
+        "SportCLIP|transface|SEQ|upd": [
+          7,
+          0,
+          1
+        ],
+        "SportCLIP|transface|INS|orig": [
+          6,
+          1,
+          2
+        ],
+        "SportCLIP|transface|INS|upd": [
+          6,
+          1,
+          2
+        ],
+        "QD-DETR|arcface|SEQ|orig": [
+          5,
+          2,
+          3
+        ],
+        "QD-DETR|arcface|SEQ|upd": [
+          7,
+          4,
+          1
+        ],
+        "QD-DETR|arcface|INS|orig": [
+          3,
+          1,
+          5
+        ],
+        "QD-DETR|arcface|INS|upd": [
+          5,
+          1,
+          3
+        ],
+        "QD-DETR|transface|SEQ|orig": [
+          7,
+          2,
+          1
+        ],
+        "QD-DETR|transface|SEQ|upd": [
+          7,
+          0,
+          1
+        ],
+        "QD-DETR|transface|INS|orig": [
+          7,
+          1,
+          1
+        ],
+        "QD-DETR|transface|INS|upd": [
+          7,
+          1,
+          1
+        ]
+      }
+    },
+    "polevault_video1": {
+      "athlete": "lisek",
+      "attempts": 8,
+      "results": {
+        "SportCLIP|arcface|SEQ|orig": [
+          2,
+          4,
+          6
+        ],
+        "SportCLIP|arcface|SEQ|upd": [
+          2,
+          22,
+          6
+        ],
+        "SportCLIP|arcface|INS|orig": [
+          6,
+          0,
+          2
+        ],
+        "SportCLIP|arcface|INS|upd": [
+          7,
+          13,
+          1
+        ],
+        "SportCLIP|transface|SEQ|orig": [
+          7,
+          4,
+          1
+        ],
+        "SportCLIP|transface|SEQ|upd": [
+          7,
+          4,
+          1
+        ],
+        "SportCLIP|transface|INS|orig": [
+          6,
+          0,
+          2
+        ],
+        "SportCLIP|transface|INS|upd": [
+          7,
+          1,
+          1
+        ],
+        "QD-DETR|arcface|SEQ|orig": [
+          2,
+          4,
+          6
+        ],
+        "QD-DETR|arcface|SEQ|upd": [
+          5,
+          19,
+          3
+        ],
+        "QD-DETR|arcface|INS|orig": [
+          6,
+          0,
+          2
+        ],
+        "QD-DETR|arcface|INS|upd": [
+          8,
+          12,
+          0
+        ],
+        "QD-DETR|transface|SEQ|orig": [
+          7,
+          6,
+          1
+        ],
+        "QD-DETR|transface|SEQ|upd": [
+          8,
+          4,
+          0
+        ],
+        "QD-DETR|transface|INS|orig": [
+          7,
+          0,
+          1
+        ],
+        "QD-DETR|transface|INS|upd": [
+          8,
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "confusions": [
+    {
+      "video": "highjump_video4",
+      "athlete": "doroshchuk",
+      "confused_with": "kerr",
+      "attempt_start": 194.88,
+      "frames": [
+        4922,
+        16067,
+        19198
+      ],
+      "tf": [
+        0.7193908095359802,
+        0.5312790274620056
+      ],
+      "af": [
+        0.5131852030754089,
+        0.5511879920959473
+      ]
+    },
+    {
+      "video": "javelin_video2",
+      "athlete": "frydrych",
+      "confused_with": "vetter",
+      "attempt_start": 476.44,
+      "frames": [
+        11886,
+        23684,
+        8469
+      ],
+      "tf": [
+        0.8318706750869751,
+        0.4910924732685089
+      ],
+      "af": [
+        0.477176308631897,
+        0.5405150055885315
+      ]
+    },
+    {
+      "video": "longjump_video2",
+      "athlete": "balde",
+      "confused_with": "trajkovski",
+      "attempt_start": 514.96,
+      "frames": [
+        12741,
+        40596,
+        7989
+      ],
+      "tf": [
+        0.8717392683029175,
+        0.5340663194656372
+      ],
+      "af": [
+        0.5302265882492065,
+        0.5362561941146851
+      ]
+    },
+    {
+      "video": "polevault_video1",
+      "athlete": "lisek",
+      "confused_with": "filippidis",
+      "attempt_start": 354.4,
+      "frames": [
+        8712,
+        19512,
+        13410
+      ],
+      "tf": [
+        0.76187664270401,
+        0.5354639291763306
+      ],
+      "af": [
+        0.5164852738380432,
+        0.5692430138587952
+      ]
+    }
+  ]
 }

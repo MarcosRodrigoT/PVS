@@ -306,14 +306,13 @@ check("reel breakdown", (P(rb["un"]), P(rb["near"]), P(rb["other_misassigned"]),
       and 0.45 < (rb["un"] + rb["near"]) / b["reel"]["background"] < 0.6 and abs(rb["other_shared"] + rb["other_misassigned"] - b["reel"]["contamination"]) < 1e-9,
       "About half of this context lies right around the target's own attempts (6.3\\% in the tolerance bands and 12.2\\% within 10\\,s", "(6.2 of the 6.4\\%)")
 ex = json.load(open(E.OUT_DIR / "reel_comparison_examples.json"))
-ok_tf = all(sum(v["results"][k][0] for k in v["results"] if "transface" in k) > sum(v["results"][k][0] for k in v["results"] if "arcface" in k)
-            for e, v in ex.items() if e in E.EVENTS)
-f_athlete = lambda tp, fp, fn: 0.0 if tp == 0 else 2 * tp / (2 * tp + fp + fn)
-ok_sel = all(v["attempts"] >= 4 and f_athlete(*v["results"]["QD-DETR|transface|SEQ|upd"]) >= 0.75 for e, v in ex.items() if e in E.EVENTS)
-frames = ex["detail"]["frames"]
-ok_b = all(fr["transface"] == ex[ex["detail"]["event"]]["athlete"] for fr in frames) and sum(fr["arcface"] != ex[ex["detail"]["event"]]["athlete"] for fr in frames) > len(frames) / 2
-check("reel comparison figure", ok_tf and ok_sel and ok_b,
-      "an F-score of at least 75\\% with the best configuration (ID~14)", "ArcFace often attributes the athlete's attempts to another athlete")
+tl = ex["timelines"].values()
+tot = lambda r, model, i: sum(x[i] for k, x in r["results"].items() if model in k)
+ok_a = all(tot(r, "transface", 0) > tot(r, "arcface", 0) and tot(r, "transface", 1) < tot(r, "arcface", 1)
+           and tot(r, "transface", 0) >= 0.8 * 8 * r["attempts"] for r in tl)
+ok_b = all(c["tf"][0] > c["tf"][1] and c["af"][1] > c["af"][0] and c["tf"][0] - c["tf"][1] > c["af"][1] - c["af"][0] for c in ex["confusions"])
+check("reel comparison figure", ok_a and ok_b and len(ex["confusions"]) == 4,
+      "TransFace configurations find most attempts with few wrong clips and identify the athletes by a clear margin")
 
 print(f"\n{n} checks, {len(failures)} failures")
 sys.exit(1 if failures else 0)
