@@ -305,18 +305,15 @@ rb = json.load(open(E.OUT_DIR / "reel_breakdown.json"))["QD-DETR|transface|SEQ|u
 check("reel breakdown", (P(rb["un"]), P(rb["near"]), P(rb["other_misassigned"]), P(rb["own"])) == ("6.3", "12.2", "6.2", "58.1")
       and 0.45 < (rb["un"] + rb["near"]) / b["reel"]["background"] < 0.6 and abs(rb["other_shared"] + rb["other_misassigned"] - b["reel"]["contamination"]) < 1e-9,
       "About half of this context lies right around the target's own attempts (6.3\\% in the tolerance bands and 12.2\\% within 10\\,s", "(6.2 of the 6.4\\%)")
-fr = {}
-for name, cfg in [("qt", ("QD-DETR", "transface", "SEQ", True)), ("st", ("SportCLIP", "transface", "SEQ", True)), ("qa", ("QD-DETR", "arcface", "SEQ", False))]:
-    segs, labs = E.run_pvs("javelin_video2", *cfg)
-    gtj = E.load_gt("javelin_video2")
-    clips = [s for s, l in zip(segs, labs) if l == "frydrych"]
-    own = [g for g in gtj if g["athlete"] == "frydrych"]
-    ok = {i for i, _, _ in E.match(clips, ["frydrych"] * len(clips), own, 0.3)[3]}
-    oth = [sorted({g["athlete"] for g in gtj if g["athlete"] != "frydrych" and min(c[1], g["end"]) > max(c[0], g["start"])}) for i, c in enumerate(clips) if i not in ok]
-    fr[name] = (len(own), len(ok), len(clips) - len(ok), oth)
-check("reel comparison figure", fr["qt"][:3] == (4, 4, 0) and fr["st"][:3] == (4, 4, 2) and all(o == [] for o in fr["st"][3])
-      and sum(o == ["vadlejch"] for o in fr["qa"][3]) > sum(o != [] for o in fr["qa"][3]) / 2,
-      "both summarizers find the four attempts (SportCLIP adds two clips without an attempt); ArcFace mostly confuses the target with his teammate Vadlejch")
+ex = json.load(open(E.OUT_DIR / "reel_comparison_examples.json"))
+ok_tf = all(sum(v["results"][k][0] for k in v["results"] if "transface" in k) > sum(v["results"][k][0] for k in v["results"] if "arcface" in k)
+            for e, v in ex.items() if e in E.EVENTS)
+f_athlete = lambda tp, fp, fn: 0.0 if tp == 0 else 2 * tp / (2 * tp + fp + fn)
+ok_sel = all(v["attempts"] >= 4 and f_athlete(*v["results"]["QD-DETR|transface|SEQ|upd"]) >= 0.75 for e, v in ex.items() if e in E.EVENTS)
+frames = ex["detail"]["frames"]
+ok_b = all(fr["transface"] == ex[ex["detail"]["event"]]["athlete"] for fr in frames) and sum(fr["arcface"] != ex[ex["detail"]["event"]]["athlete"] for fr in frames) > len(frames) / 2
+check("reel comparison figure", ok_tf and ok_sel and ok_b,
+      "an F-score of at least 75\\% with the best configuration (ID~14)", "ArcFace often attributes the athlete's attempts to another athlete")
 
 print(f"\n{n} checks, {len(failures)} failures")
 sys.exit(1 if failures else 0)
