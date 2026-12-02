@@ -168,7 +168,7 @@ check("LOEO ranges", rngt(af_s) == (0.68, 0.73) and rngt(af_i) == (0.57, 0.73) a
       and all(x[1] == 1 for x in af_s + af_i) and sum(x[1] > 1 for x in tf_s + tf_i) == 46 and len(tf_s + tf_i) == 48
       and sum(x[2] >= 20 for x in af_s + tf_s) == 46 and len(af_s + tf_s) == 48,
       "for ArcFace they never smooth and choose $\\tau_{\\mathrm{sim}}=0.68$--$0.73$ (cosine $0.36$--$0.46$)", "smooth in 46 of the 48 selections", "for TransFace they choose $\\tau_{\\mathrm{sim}}=0.57$--$0.66$ (sequential) and $0.50$--$0.57$ (instant)", "(20--30\\,s in 46 of 48 selections)")
-check("cosine conversion", (round(2 * 0.68 - 1, 2), round(2 * 0.73 - 1, 2)) == (0.36, 0.46) and round(2 * 0.6 - 1, 2) == 0.2, "which corresponds to a cosine similarity of $0.2$")
+check("cosine conversion", (round(2 * 0.68 - 1, 2), round(2 * 0.73 - 1, 2)) == (0.36, 0.46) and round(2 * 0.6 - 1, 2) == 0.2, "(a cosine of $0.2$)")
 # differences of the values displayed in Table 10 (one decimal), as a reader would compute them
 gains = {k: round(100 * v["loeo_F"], 1) / 100 - round(100 * v["default_F"], 1) / 100 for k, v in sw.items()}
 tfg = [v for k, v in gains.items() if "|transface|" in k]
@@ -194,7 +194,7 @@ check("SportCLIP HJ recall", P(fl["SportCLIP|UN-excluded"]["events"]["highjump"]
 check("QD higher F per event, P except LJ", all(fl["QD-DETR|UN-excluded"]["events"][e][2] > fl["SportCLIP|UN-excluded"]["events"][e][2] for e in E.EVENTS) and [e for e in E.EVENTS if fl["QD-DETR|UN-excluded"]["events"][e][1] <= fl["SportCLIP|UN-excluded"]["events"][e][1]] == ["longjump"] and abs(fl["QD-DETR|UN-excluded"]["events"]["longjump"][1] - fl["SportCLIP|UN-excluded"]["events"]["longjump"][1]) < 0.005, "F-scores than zero-shot \\emph{SportCLIP} in every event", "and higher precision in all events except long jump, where both are similar")
 fq = {e: fl["QD-DETR|UN-excluded"]["events"][e][2] for e in E.EVENTS}
 fs = {e: fl["SportCLIP|UN-excluded"]["events"][e][2] for e in E.EVENTS}
-check("LJ highest / javelin gap", max(fq, key=fq.get) == "longjump" and max(fs, key=fs.get) == "longjump" and max(E.EVENTS, key=lambda e: fq[e] - fs[e]) == "javelin", "Long jump obtains the highest frame-level scores for both methods", "javelin shows the largest gap")
+check("LJ highest / javelin gap", max(fq, key=fq.get) == "longjump" and max(fs, key=fs.get) == "longjump" and max(E.EVENTS, key=lambda e: fq[e] - fs[e]) == "javelin")
 check("frame-level submitted/held-out (85.9/79.9)", P(fl["QD-DETR-submitted|lenient"]["overall"][2]) == "85.9" and P(fl["QD-DETR|lenient"]["overall"][2]) == "79.9")  # response letter
 
 # ---------- GT boundaries
@@ -299,6 +299,24 @@ txt = subprocess.run(["pdftotext", "/home/mrt/Projects/PVS-paper/paper-IVC/Image
 labels = re.findall(r"\b\d{2}\.\d\b", txt)
 want = sorted(P(grid[s][f"{m}|{me}|{u}"]["overall"][2]) for s in ["SportCLIP", "QD-DETR", "GT"] for m in ["arcface", "transface"] for me in ["SEQ", "INS"] for u in ["orig", "upd"])
 check("Fig e2e bar labels == Table 7", sorted(labels) == want)
+
+# ---------- R2: composition of the reels and qualitative example
+rb = json.load(open(E.OUT_DIR / "reel_breakdown.json"))["QD-DETR|transface|SEQ|upd"]["10.0"]
+check("reel breakdown", (P(rb["un"]), P(rb["near"]), P(rb["other_misassigned"]), P(rb["own"])) == ("6.3", "12.2", "6.2", "58.1")
+      and 0.45 < (rb["un"] + rb["near"]) / b["reel"]["background"] < 0.6 and abs(rb["other_shared"] + rb["other_misassigned"] - b["reel"]["contamination"]) < 1e-9,
+      "About half of this context lies right around the target's own attempts (6.3\\% in the tolerance bands and 12.2\\% within 10\\,s", "(6.2 of the 6.4\\%)")
+fr = {}
+for name, cfg in [("qt", ("QD-DETR", "transface", "SEQ", True)), ("st", ("SportCLIP", "transface", "SEQ", True)), ("qa", ("QD-DETR", "arcface", "SEQ", False))]:
+    segs, labs = E.run_pvs("javelin_video2", *cfg)
+    gtj = E.load_gt("javelin_video2")
+    clips = [s for s, l in zip(segs, labs) if l == "frydrych"]
+    own = [g for g in gtj if g["athlete"] == "frydrych"]
+    ok = {i for i, _, _ in E.match(clips, ["frydrych"] * len(clips), own, 0.3)[3]}
+    oth = [sorted({g["athlete"] for g in gtj if g["athlete"] != "frydrych" and min(c[1], g["end"]) > max(c[0], g["start"])}) for i, c in enumerate(clips) if i not in ok]
+    fr[name] = (len(own), len(ok), len(clips) - len(ok), oth)
+check("reel comparison figure", fr["qt"][:3] == (4, 4, 0) and fr["st"][:3] == (4, 4, 2) and all(o == [] for o in fr["st"][3])
+      and sum(o == ["vadlejch"] for o in fr["qa"][3]) > sum(o != [] for o in fr["qa"][3]) / 2,
+      "both summarizers find the four attempts (SportCLIP adds two clips without an attempt); ArcFace mostly confuses the target with his teammate Vadlejch")
 
 print(f"\n{n} checks, {len(failures)} failures")
 sys.exit(1 if failures else 0)
