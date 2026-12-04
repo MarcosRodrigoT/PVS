@@ -168,7 +168,7 @@ check("LOEO ranges", rngt(af_s) == (0.68, 0.73) and rngt(af_i) == (0.57, 0.73) a
       and all(x[1] == 1 for x in af_s + af_i) and sum(x[1] > 1 for x in tf_s + tf_i) == 46 and len(tf_s + tf_i) == 48
       and sum(x[2] >= 20 for x in af_s + tf_s) == 46 and len(af_s + tf_s) == 48,
       "for ArcFace they never smooth and choose $\\tau_{\\mathrm{sim}}=0.68$--$0.73$ (cosine $0.36$--$0.46$)", "smooth in 46 of the 48 selections", "for TransFace they choose $\\tau_{\\mathrm{sim}}=0.57$--$0.66$ (sequential) and $0.50$--$0.57$ (instant)", "(20--30\\,s in 46 of 48 selections)")
-check("cosine conversion", (round(2 * 0.68 - 1, 2), round(2 * 0.73 - 1, 2)) == (0.36, 0.46) and round(2 * 0.6 - 1, 2) == 0.2, "(a cosine of $0.2$)")
+check("cosine conversion", (round(2 * 0.68 - 1, 2), round(2 * 0.73 - 1, 2)) == (0.36, 0.46) and round(2 * 0.6 - 1, 2) == 0.2, "(a cosine similarity of $0.2$)")
 # differences of the values displayed in Table 10 (one decimal), as a reader would compute them
 gains = {k: round(100 * v["loeo_F"], 1) / 100 - round(100 * v["default_F"], 1) / 100 for k, v in sw.items()}
 tfg = [v for k, v in gains.items() if "|transface|" in k]
